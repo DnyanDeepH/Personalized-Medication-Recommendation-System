@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About • Personalized Medication Recommendation System</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+    <style>
+      .logo {
+        width: 50px;
+        height: 50px;
+        color: black;
+        margin-top: 0;
+        margin-left: 2px;
+      }
+      .myimg {
+        width: 50px;
+        height: 50px;
+        border: 2px solid black;
+        border-radius: 25px;
+      }
+      .hero {
+        background: #0d6efd;
+        color: #fff;
+        border-radius: 12px;
+      }
+      .section-card {
+        border-radius: 12px;
+      }
+      .check {
+        color: #198754;
+      }
+      .warn {
+        color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <div class="logo">
+           <img src="{{ url_for('static', filename='images/logo.png') }}" alt="App logo">
+        </div>
+        <a class="navbar-brand" href="/">Health Center</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/about"
+                >About</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-4">
+      <div class="p-4 p-md-5 mb-4 hero">
+        <div class="col-lg-8 px-0">
+          <h1 class="display-6 fw-bold">
+            Personalized Medication Recommendation System
+          </h1>
+          <p class="lead mb-0 mt-2">
+            An educational demo that predicts likely diseases from symptoms and
+            suggests medications, diets, precautions, and workouts – powered by
+            classical machine learning and curated reference data.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card section-card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">What this project does</h5>
+              <ul class="mb-0">
+                <li class="mb-2">
+                  <span class="check">✔</span> Accepts user-entered symptoms
+                  (text or voice) in the Home page.
+                </li>
+                <li class="mb-2">
+                  <span class="check">✔</span> Maps symptoms to a binary feature
+                  vector and predicts a likely disease using a trained SVC
+                  model.
+                </li>
+                <li class="mb-2">
+                  <span class="check">✔</span> Shows curated recommendations:
+                  description, precautions, medications, workouts, and diets for
+                  the predicted disease.
+                </li>
+                <li class="mb-2">
+                  <span class="check">✔</span> Simple, responsive UI built with
+                  Bootstrap.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card section-card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">How it works</h5>
+              <ol class="mb-0">
+                <li>
+                  Input symptoms are normalized to match the training
+                  vocabulary.
+                </li>
+                <li>
+                  A binary vector marks the presence/absence of each symptom.
+                </li>
+                <li>
+                  A Support Vector Classifier (SVC) predicts a disease label.
+                </li>
+                <li>
+                  Static datasets provide human-readable guidance for that
+                  disease.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card section-card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Model and datasets</h5>
+              <p class="mb-2">
+                The model is an SVC trained on a classic symptoms–disease
+                dataset:
+              </p>
+              <ul class="mb-2">
+                <li>
+                  <code>Training.csv</code> for model training (see the Jupyter
+                  notebook).
+                </li>
+                <li>
+                  Mappings and content from <code>datasets/</code> including
+                  symptoms, descriptions, precautions, medications, workouts,
+                  and diets.
+                </li>
+                <li>Trained model artifact: <code>models/svc.pkl</code>.</li>
+              </ul>
+              <p class="small text-muted mb-0">
+                Note: Model artifacts may be tied to a specific scikit-learn
+                version. Retrain if your environment differs significantly.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card section-card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Technology</h5>
+              <ul class="mb-0">
+                <li>Python, Flask (server & routing)</li>
+                <li>scikit-learn (model training & inference)</li>
+                <li>NumPy, Pandas (data processing)</li>
+                <li>Bootstrap 5 (UI)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="card section-card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">Important notes</h5>
+              <ul class="mb-0">
+                <li class="mb-2">
+                  <span class="warn">⚠</span> Educational use only. Not a
+                  medical device and not a substitute for professional medical
+                  advice.
+                </li>
+                <li class="mb-2">
+                  Recommendations are generic and may not suit individual
+                  conditions. Always consult a qualified healthcare
+                  professional.
+                </li>
+                <li class="mb-2">
+                  Input quality matters: misspelled or unsupported symptoms can
+                  reduce accuracy.
+                </li>
+                <li class="mb-2">
+                  No personal data is persisted by the demo. Review and adapt
+                  data handling before any real deployment.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-muted small mt-4">
+        © 2025 Personalized Medication Recommendation System • For demonstration
+        purposes only
+      </div>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
